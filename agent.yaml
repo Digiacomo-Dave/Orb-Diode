@@ -1,0 +1,296 @@
+orb:
+  debug:
+    enable: false
+
+  config_manager:
+    active: local
+
+  backends:
+    network_discovery:
+    device_discovery:
+    worker:
+    common:
+      diode:
+        target: grpcs://example.com/diode
+        client_id: diode-123456789
+        client_secret: CLIENT_SECRET_PASSWORD
+        agent_name: enterprise_agent_01
+        dry_run: false
+        dry_run_output_dir: /opt/orb/
+
+  policies:
+
+# SWITCHES and ROUTERS - Add any new Routers and Switches in this section
+    device_discovery:
+
+      # NAM
+      # North America
+      Pittsburgh:
+        ios_credentials: &ios_credentials
+          username: ${DEVICE_USERNAME}
+          password: ${DEVICE_PASSWORD}
+          driver: ios
+
+        nxos_credentials: &nxos_credentials
+          username: ${DEVICE_USERNAME}
+          password: ${DEVICE_PASSWORD}
+          driver: nxos_ssh
+          optional_args:
+            global_delay_factor: 2
+            read_timeout: 120
+
+        config:
+          # Schedule - Daily - 12:00
+          schedule: "0 0 * * *"
+
+          options:
+            create_unknown_vlans: false
+
+          defaults:
+            site: Pittsburgh
+            tenant: Company#1
+
+            prefix:
+              tenant: Company#1
+              tags: [Internal]
+              scope_site: Pittsburgh
+
+            vlan:
+              tenant: Company#1
+              group: Pittsburgh VLANS
+
+        scope:
+          # -----------------
+          # IOS DEVICES
+          # -----------------
+          - hostname: 10.100.10.1
+            <<: *ios_credentials
+            override_defaults:
+              role: Dmz-Switch
+              site: Pittsburgh
+
+          - hostname: 10.100.10.10
+            <<: *ios_credentials
+            override_defaults:
+              role: BGP-Router
+              site: Pittsburgh
+
+          - hostname: 10.100.10.20
+            <<: *ios_credentials
+            override_defaults:
+              role: Access-Switch
+              site: Pittsburgh
+
+          - hostname: 10.100.10.30
+            <<: *ios_credentials
+            override_defaults:
+              role: Wireless Controller
+              site: Pittsburgh
+
+          # -----------------
+          # NXOS DEVICES
+          # -----------------
+          - hostname: 10.100.10.40
+            <<: *nxos_credentials
+            override_defaults:
+              role: Core-Switch
+              site: Pittsburgh
+
+          - hostname: 10.100.10.50
+            <<: *nxos_credentials
+            override_defaults:
+              role: Core-Switch
+              site: Pittsburgh
+
+          - hostname: 10.100.10.60
+            <<: *nxos_credentials
+            override_defaults:
+              role: Access-Switch
+              site: Pittsburgh
+
+
+      Denver:
+        config:
+          # Schedule - Daily - 12:30
+          schedule: "30 0 * * *"
+
+          options:
+            create_unknown_vlans: false
+
+          defaults:
+            site: Denver
+            tenant: Company#2
+
+            prefix:
+              tenant: Company#2
+              tags: [Internal]
+              scope_site: Denver
+
+            vlan:
+              tenant: Company#2
+              group: Denver VLANS
+
+        scope:
+          - hostname: 10.10.10.1
+            <<: *ios_credentials
+            override_defaults:
+              role: Access-Switch
+              site: Denver
+
+          - hostname: 10.10.10.4
+            <<: *ios_credentials
+            override_defaults:
+              role: Dmz-Switch
+              site: Denver
+
+          - hostname: 10.10.10.10
+            <<: *ios_credentials
+            override_defaults:
+              role: Wireless Controller
+              site: Denver        
+
+
+      Houston:
+        config:
+          # Schedule - Daily - 1:00
+          schedule: "0 1 * * *"
+          
+          options:
+            create_unknown_vlans: false
+
+          defaults:
+            site: Houston
+            tenant: Company#3
+
+            prefix:
+              tenant: Company#3
+              tags: [Internal]
+              scope_site: Houston
+
+            vlan:
+              tenant: Company#3
+              group: Houston VLANS
+
+        scope:
+          - hostname: 10.10.11.1
+            <<: *ios_credentials
+            override_defaults:
+              role: Core-Switch 
+              site: Houston
+
+
+
+# FIREWALLS - Add all Firewalls in this section
+
+    worker:
+      # NAM
+      # North America
+
+      Pittsburgh_FW:
+        config:
+          # Schedule - Daily - 12:15
+          schedule: "15 0 * * *"
+          package: cisco_ftd_worker
+
+          defaults:
+            site: Pittsburgh
+            tenant: Company#1
+
+            prefix:
+              tenant: Company#1
+              tags: [Internal]
+              scope_site: Pittsburgh
+
+            vlan:
+              tenant: Company#1
+              group: Pittsburgh VLANS
+
+        scope:
+          - hostname: 10.20.0.1
+            optional_args:
+              global_delay_factor: 3
+              read_timeout: 120
+            override_defaults:
+              role: Border-Firewall
+              site: Pittsburgh
+
+          - hostname: 10.20.0.2
+            optional_args:
+              global_delay_factor: 3
+              read_timeout: 120
+            override_defaults:
+              role: Border-Firewall
+              site: Pittsburgh
+
+          - hostname: 10.20.0.3
+            optional_args:
+              global_delay_factor: 3
+              read_timeout: 120
+            override_defaults:
+              role: Border-Firewall
+              site: Pittsburgh
+
+          - hostname: 10.20.0.4
+            optional_args:
+              global_delay_factor: 3
+              read_timeout: 120
+            override_defaults:
+              role: Border-Firewall
+              site: Pittsburgh
+
+
+      Denver_FW:
+        config:
+          # Schedule - Daily - 12:45
+          schedule: "45 0 * * *"
+          package: cisco_ftd_worker          
+
+          defaults:
+            site: Denver
+            tenant: Company#2
+            role: Border-Firewall
+
+            prefix:
+              tenant: Company#2
+              tags: [Internal]
+              scope_site: Denver
+
+            vlan:
+              tenant: Company#2
+              group: Denver VLANS
+
+
+        scope:
+          - hostname: 10.45.10.1
+            optional_args:
+              global_delay_factor: 3
+              read_timeout: 120
+            override_defaults:
+              role: Border-Firewall
+              site: Denver
+
+          - hostname: 10.45.10.2
+            optional_args:
+              global_delay_factor: 3
+              read_timeout: 120
+            override_defaults:
+              role: Border-Firewall
+              site: Denver
+
+          - hostname: 10.45.10.3
+            optional_args:
+              global_delay_factor: 3
+              read_timeout: 120
+            override_defaults:
+              role: VPN-Firewall
+              site: Denver
+
+          - hostname: 10.45.10.4
+            optional_args:
+              global_delay_factor: 3
+              read_timeout: 120
+            override_defaults:
+              role: VPN-Firewall
+              site: Denver              
+
+    
