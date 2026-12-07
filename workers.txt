@@ -1,2 +1,2 @@
-./cisco_ap_worker
-./cisco_ftd_worker
+./workers/cisco_ap_worker
+./workers/cisco_ftd_worker
