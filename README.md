@@ -12,9 +12,8 @@ orb-diode/
 ├── Network_Discovery.sh
 ├── agent.yaml
 ├── workers.txt
-└── workers/
-    ├── cisco_ftd_worker/
-    └── cisco_ap_worker/
+├── cisco_ftd_worker/
+└── cisco_ap_worker/
 ```
 
 ## Components
