@@ -9,17 +9,17 @@ This directory contains the ORB agent configuration, Docker launcher, worker def
 ```text
 orb-diode/
 ├── README.md
-├── run-orb.sh
+├── Network_Discovery.sh
 ├── agent.yaml
 ├── workers.txt
 └── workers/
-    ├── cisco-ftd/
-    └── cisco-ap/
+    ├── cisco_ftd_worker/
+    └── cisco_ap_worker/
 ```
 
 ## Components
 
-### run-orb.sh
+### Network_Discovery.sh
 
 Starts the ORB agent as a Docker container using host networking.
 
@@ -34,8 +34,8 @@ The script:
 Run with:
 
 ```bash
-chmod +x run-orb.sh
-./run-orb.sh
+chmod +x Network_Discovery.sh
+./Network_Discovery.sh
 ```
 
 ### agent.yaml
@@ -86,7 +86,7 @@ The actual certificate should not be stored in this repository.
 
 ## Device Credentials
 
-The sanitized `run-orb.sh` contains placeholders:
+The sanitized `Network_Discovery.sh` contains placeholders:
 
 ```bash
 export DEVICE_USERNAME="DEVICE LOGIN"
