@@ -11,7 +11,7 @@ orb:
     worker:
     common:
       diode:
-        target: grpcs://example.com/diode
+        target: grpcs://example.com:443
         client_id: diode-123456789
         client_secret: CLIENT_SECRET_PASSWORD
         agent_name: enterprise_agent_01
