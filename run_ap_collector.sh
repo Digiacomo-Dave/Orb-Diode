@@ -3,4 +3,4 @@ set -e
 
 source /opt/Orb/device-credentials.sh
 
-/usr/bin/python3.9 /opt/ap/collect_wlc_aps.py
+/usr/bin/python3.9 /opt/Orb/collect_wlc_aps.py
