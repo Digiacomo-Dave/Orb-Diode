@@ -12,8 +12,8 @@ orb:
     common:
       diode:
         target: grpcs://example.com:443
-        client_id: diode-123456789
-        client_secret: CLIENT_SECRET_PASSWORD
+        client_id: ${DIODE_CLIENT_ID}
+        client_secret: ${DIODE_CLIENT_SECRET}
         agent_name: enterprise_agent_01
         dry_run: false
         dry_run_output_dir: /opt/orb/
