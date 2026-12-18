@@ -32,7 +32,7 @@ CONTROLLERS = {
 COMMAND = "show ap config general"
 
 DEFAULT_OUTPUT = (
-    Path("/opt/ap/ap-inventory/wireless_aps.csv")
+    Path("/opt/Orb/ap-inventory/wireless_aps.csv")
 )
 
 CSV_FIELDS = [
