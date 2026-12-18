@@ -9,6 +9,8 @@ This directory contains the ORB agent configuration, Docker launcher, worker def
 ```text
 orb-diode/
 ├── README.md
+├── collect_wlc_aps.py
+├── run_ap_collector.sh 
 ├── Network_Discovery.sh
 ├── agent.yaml
 ├── workers.txt
